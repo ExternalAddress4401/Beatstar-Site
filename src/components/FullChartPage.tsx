@@ -49,7 +49,7 @@ export default function FullChartPage({ onLoad }: FullChartProps) {
   const [info, setInfo] = useState<SongInfo>({
     title: "",
     artist: "",
-    id: getRandomBetween(2000, 10000),
+    id: getRandomBetween(10000, 99999),
     difficulty: 1,
     type: "Regular",
     //genre: "rock",
