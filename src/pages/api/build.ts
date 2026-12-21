@@ -9,6 +9,7 @@ import { buildChart } from "../../lib/ChartBuilder";
 import { getMaxScore } from "../../lib/ChartUtils";
 import JSZip from "jszip";
 import { SongInfo } from "../../components/FullChartPage";
+import { moveFile } from "../../utils/moveFile";
 
 interface BuiltSongInfo extends SongInfo {
   bpm: number;
@@ -48,13 +49,13 @@ export default async function handler(
     await buildDirectoryStructure(uuid);
     //copy the uploaded files into there
     //yes these need to be their own folders because of how the asset replacer works
-    await fs.rename(
+    await moveFile(
       files.artwork.filepath,
       `./${uuid}/artwork/FooFighter_Everlong.png`,
     );
 
-    await fs.rename(files.audio.filepath, `./${uuid}/audio/bnk/1.wem`);
-    await fs.rename(files.chart.filepath, `./${uuid}/chart/508`);
+    await moveFile(files.audio.filepath, `./${uuid}/audio/bnk/1.wem`);
+    await moveFile(files.chart.filepath, `./${uuid}/chart/508`);
 
     //convert the chart to beatstars format
     const chart = await parseChart(uuid, info.difficulty, Boolean(legacyRails));
@@ -83,7 +84,7 @@ export default async function handler(
           numLanes: numLanes % 2 === 0 ? numLanes + 1 : numLanes,
           type: info.type,
           version: 2,
-          //genre: info.genre,
+          genre: info.genre,
         };
 
         const zip = new JSZip();

@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import { execFile } from "child_process";
 import { v4 as uuidv4 } from "uuid";
 import { createReadStream } from "fs";
+import { moveFile } from "../../utils/moveFile";
 
 export const config = {
   api: {
@@ -32,7 +33,7 @@ export default async function handler(
   await fs.mkdir(`./${uuid}`);
   await fs.mkdir(`./${uuid}/input`);
   await fs.mkdir(`./${uuid}/output`);
-  await fs.rename(audio.filepath, `./${uuid}/input/audio.bundle`);
+  await moveFile(audio.filepath, `./${uuid}/input/audio.bundle`);
 
   await extractAudio(uuid);
   await extractWem(uuid);

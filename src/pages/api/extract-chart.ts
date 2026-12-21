@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import { execFile } from "child_process";
 import { v4 as uuidv4 } from "uuid";
 import { ProtobufReader, ChartProto } from "@externaladdress4401/protobuf";
+import { moveFile } from "../../utils/moveFile";
 
 export const config = {
   api: {
@@ -33,7 +34,7 @@ export default async function handler(
   await fs.mkdir(`./${uuid}`);
   await fs.mkdir(`./${uuid}/input`);
   await fs.mkdir(`./${uuid}/output`);
-  await fs.rename(chart.filepath, `./${uuid}/input/chart.bundle`);
+  await moveFile(chart.filepath, `./${uuid}/input/chart.bundle`);
 
   let data;
 

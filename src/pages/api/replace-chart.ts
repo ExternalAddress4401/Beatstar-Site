@@ -7,6 +7,7 @@ import JSZip from "jszip";
 import { ProtobufWriter, ChartProto } from "@externaladdress4401/protobuf";
 import { buildChart } from "../../lib/ChartBuilder";
 import { readChart } from "../../lib/ChartReader";
+import { moveFile } from "../../utils/moveFile";
 
 export const config = {
   api: {
@@ -36,7 +37,7 @@ export default async function handler(
     await buildDirectoryStructure(uuid);
     //copy the uploaded files into there
     //yes these need to be their own folders because of how the asset replacer works
-    await fs.rename(files.chart.filepath, `./${uuid}/chart/508`);
+    await moveFile(files.chart.filepath, `./${uuid}/chart/508`);
 
     if (files.chart.originalFilename.endsWith(".json")) {
       const chart = JSON.parse(

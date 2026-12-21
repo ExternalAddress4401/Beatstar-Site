@@ -19,7 +19,7 @@ export interface SongInfo {
   id: number;
   difficulty: number;
   type: string;
-  //genre: Genre;
+  genre: Genre;
 }
 
 type Genre =
@@ -27,7 +27,6 @@ type Genre =
   | "country"
   | "dance"
   | "hip-hop"
-  | "latest-hits"
   | "pop"
   | "r&b"
   | "rock";
@@ -52,7 +51,7 @@ export default function FullChartPage({ onLoad }: FullChartProps) {
     id: getRandomBetween(10000, 99999),
     difficulty: 1,
     type: "Regular",
-    //genre: "rock",
+    genre: "rock",
   });
   const [legacyRails, setLegacyRails] = useState<boolean>(false);
   const [errors, setErrors] = useState<string[] | null>(null);
@@ -95,10 +94,10 @@ export default function FullChartPage({ onLoad }: FullChartProps) {
           type: e.currentTarget.checked ? "Promode" : "Regular",
         });
       case "genre":
-      /*setInfo({
+        setInfo({
           ...info,
           genre: e.currentTarget.value.toLowerCase().replace(" ", "-") as Genre,
-        });*/
+        });
     }
   };
 
@@ -224,23 +223,21 @@ export default function FullChartPage({ onLoad }: FullChartProps) {
           options={["Extreme", "Hard", "Normal"]}
           onChange={onInfoChange}
         />
-        {false && (
-          <Select
-            label="Genre"
-            defaultValue="Rock"
-            options={[
-              "Alternative",
-              "Country",
-              "Dance",
-              "Hip-Hop",
-              "Latest Hits",
-              "Pop",
-              "R&B",
-              "Rock",
-            ]}
-            onChange={onInfoChange}
-          />
-        )}
+        <Select
+          label="Genre"
+          defaultValue="Rock"
+          options={[
+            "Alternative", //7
+            "Classical", //26
+            "Country", //17
+            "Dance", //4
+            "Hip-Hop", //6
+            "Pop", //9
+            "R&B", //11
+            "Rock", //12
+          ]}
+          onChange={onInfoChange}
+        />
         <Checkbox label="Deluxe" onChange={onInfoChange} />
         <Checkbox label="Use legacy rail notes" onChange={setLegacyRails} />
       </div>

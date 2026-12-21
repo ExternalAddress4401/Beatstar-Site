@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import { execFile } from "child_process";
 import { v4 as uuidv4 } from "uuid";
 import JSZip from "jszip";
+import { moveFile } from "../../utils/moveFile";
 
 export const config = {
   api: {
@@ -32,7 +33,7 @@ export default async function handler(
     await buildDirectoryStructure(uuid);
     //copy the uploaded files into there
     //yes these need to be their own folders because of how the asset replacer works
-    await fs.rename(files.audio.filepath, `./${uuid}/audio/bnk/1.wem`);
+    await moveFile(files.audio.filepath, `./${uuid}/audio/bnk/1.wem`);
 
     const promises = [replaceAudio(uuid)];
 
