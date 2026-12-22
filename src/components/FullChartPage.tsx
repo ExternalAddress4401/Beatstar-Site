@@ -93,11 +93,13 @@ export default function FullChartPage({ onLoad }: FullChartProps) {
           ...info,
           type: e.currentTarget.checked ? "Promode" : "Regular",
         });
+        break;
       case "genre":
         setInfo({
           ...info,
           genre: e.currentTarget.value.toLowerCase().replace(" ", "-") as Genre,
         });
+        break;
     }
   };
 
